@@ -28,6 +28,18 @@ yt-dlp runs on the Mac rather than on the phone for three reasons:
 - A home IP is far less likely to hit YouTube's bot checks than a cloud server.
 - iOS share extensions are too constrained to run ffmpeg reliably.
 
+## Save TikTok comment stickers
+
+Tap a comment image to open the panel with **Share** and **Save**. Take a screenshot and share it to **ShareDL**. It finds the centered image above the pink Save button and saves the crop to Photos on your phone. If detection fails, drag the two corners and tap **Save Crop to Photos**. The screenshot editor controls what happens to the original. ShareDL leaves the clipboard alone.
+
+For Siri or Back Tap on iOS 18 or later, create a shortcut named **Save Meme** in Shortcuts.
+
+1. Add **Take Screenshot**.
+2. Add ShareDL’s **Crop and Save TikTok Sticker** and select the screenshot from step 1 as its input. This action already saves to Photos.
+3. With the sticker open, run the shortcut and allow access to add photos when prompted. Say “Siri, Save Meme” or assign it under **Settings → Accessibility → Touch → Back Tap → Double Tap**.
+
+If Siri obscures the panel, try Back Tap. The shortcut stops without saving if it cannot locate a sticker. Neither crop path needs the Mac server.
+
 ## Requirements
 
 - A Mac that stays on, with [Homebrew](https://brew.sh) and Python 3.10+.

@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-/// Entry point for "Save Video" in the share sheet.
+/// Entry point for ShareDL in the share sheet.
 final class ShareViewController: UIViewController {
     private let model = ShareModel()
 
@@ -29,8 +29,18 @@ final class ShareModel: ObservableObject {
     var close: () -> Void = { /* no-op until ShareViewController installs the real dismiss */ }
     private var task: Task<Void, Never>?
 
+    @Published var manualImage: CGImage?
+    @Published var isImage = false
+
     func start(with providers: [NSItemProvider]) async {
         guard let url = await Self.extractURL(from: providers) else {
+            if providers.count == 1, let provider = providers.first,
+               provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
+                isImage = true
+                phase = .working("Finding sticker…", 0.25)
+                task = Task { await cropImage(from: provider) }
+                return
+            }
             phase = .failed("No link found in what was shared.")
             return
         }
@@ -40,6 +50,43 @@ final class ShareModel: ObservableObject {
                 try? await Task.sleep(for: .seconds(1.2))
                 close()
             }
+        }
+    }
+
+    private func cropImage(from provider: NSItemProvider) async {
+        do {
+            let data: Data = try await withCheckedThrowingContinuation { continuation in
+                provider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { data, error in
+                    if let data { continuation.resume(returning: data) }
+                    else { continuation.resume(throwing: error ?? StickerCrop.CropError.unreadable) }
+                }
+            }
+            try Task.checkCancellation()
+            let crop = try StickerCrop(data: data)
+            if let sticker = crop.automatic() {
+                await save(sticker)
+            } else {
+                manualImage = crop.image
+            }
+        } catch {
+            phase = .failed(error.localizedDescription)
+        }
+    }
+
+    func confirm(_ image: CGImage) {
+        manualImage = nil
+        task = Task { await save(image) }
+    }
+
+    private func save(_ image: CGImage) async {
+        phase = .working("Saving to Photos…", 0.8)
+        do {
+            try await StickerSaver.save(image)
+            phase = .saved(nil)
+            try await Task.sleep(for: .milliseconds(650))
+            close()
+        } catch {
+            phase = .failed(error.localizedDescription)
         }
     }
 
@@ -73,12 +120,16 @@ struct ShareView: View {
             Color.black.opacity(0.25).ignoresSafeArea()
             VStack(spacing: 18) {
                 HStack {
-                    Label("Save Video", systemImage: "arrow.down.circle.fill")
+                    Label(model.isImage ? "Crop Sticker" : "Save Video", systemImage: model.isImage ? "crop" : "arrow.down.circle.fill")
                         .font(.headline).foregroundStyle(.pink)
                     Spacer()
                     Button(isFinished ? "Done" : "Cancel") { model.cancel() }
                 }
-                DownloadStatusView(phase: model.phase)
+                if let image = model.manualImage {
+                    ManualCropView(image: image, confirm: model.confirm)
+                } else {
+                    DownloadStatusView(phase: model.phase)
+                }
             }
             .padding(20)
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22))

@@ -37,7 +37,7 @@ targets:
         ServerHost: $(SERVER_HOST)
         ServerPort: $(SERVER_PORT)
         APIToken: $(API_TOKEN)
-        NSPhotoLibraryAddUsageDescription: ShareDL saves downloaded videos to your camera roll.
+        NSPhotoLibraryAddUsageDescription: ShareDL saves cropped images and downloaded videos to your camera roll.
         NSLocalNetworkUsageDescription: ShareDL talks to the download server on your Mac.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
@@ -53,13 +53,13 @@ targets:
     info:
       path: ShareExtension/Info.plist
       properties:
-        CFBundleDisplayName: Save Video
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ServerHost: $(SERVER_HOST)
         ServerPort: $(SERVER_PORT)
         APIToken: $(API_TOKEN)
-        NSPhotoLibraryAddUsageDescription: ShareDL saves downloaded videos to your camera roll.
+        NSPhotoLibraryAddUsageDescription: ShareDL saves cropped images and downloaded videos to your camera roll.
         NSLocalNetworkUsageDescription: ShareDL talks to the download server on your Mac.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
@@ -70,4 +70,5 @@ targets:
           NSExtensionAttributes:
             NSExtensionActivationRule:
               NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsImageWithMaxCount: 1
               NSExtensionActivationSupportsText: true

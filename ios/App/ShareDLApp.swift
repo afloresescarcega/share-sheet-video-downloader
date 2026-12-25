@@ -44,7 +44,15 @@ struct ContentView: View {
                     if phase != .idle { DownloadStatusView(phase: phase).padding(.vertical, 8) }
                 }
 
-                Section("How to use") {
+                Section("TikTok comment stickers") {
+                    Text("Open the sticker, take a screenshot and share it to ShareDL to save the crop to Photos.")
+                    if #available(iOS 18.0, *) {
+                        Text("For Siri or Back Tap, create a shortcut called Save Meme with Take Screenshot followed by Crop and Save TikTok Sticker.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+
+                Section("Save a video") {
                     Label("In YouTube, TikTok, X, etc. tap Share", systemImage: "square.and.arrow.up")
                     Label("Pick ShareDL (under More the first time)", systemImage: "arrow.down.circle")
                     Label("It lands in your camera roll", systemImage: "photo.on.rectangle")
