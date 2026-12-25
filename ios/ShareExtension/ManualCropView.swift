@@ -45,7 +45,8 @@ struct ManualCropView: View {
             .frame(width: 20, height: 20).frame(width: 44, height: 44)
             .contentShape(Rectangle())
             .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .named("crop")).onChanged { value in
-                let x = value.location.x / size.width, y = value.location.y / size.height
+                let x = value.location.x / size.width
+                let y = value.location.y / size.height
                 if first {
                     start = CGPoint(x: max(0, min(x, end.x - 0.05)), y: max(0, min(y, end.y - 0.05)))
                 } else {

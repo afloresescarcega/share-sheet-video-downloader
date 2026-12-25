@@ -29,7 +29,8 @@ struct StickerCrop {
     }
 
     func automatic() -> CGImage? {
-        let w = image.width, h = image.height
+        let w = image.width
+        let h = image.height
         guard w >= 300, h > w, h < 3 * w,
               let context = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8,
                                       bytesPerRow: w * 4, space: CGColorSpaceCreateDeviceRGB(),
@@ -70,13 +71,15 @@ private struct StickerPanel {
         while bottom > button - width / 5 && span(bottom, background) == nil { bottom -= 1 }
         guard bottom > button - width / 5, bottom < gap else { return nil }
         var top = bottom
-        var left = width, right = 0
+        var left = width
+        var right = 0
         while top > 0, bottom - top < width, let row = span(top, background) {
             left = min(left, row.lowerBound)
             right = max(right, row.upperBound)
             top -= 1
         }
-        let w = right - left, h = bottom - top
+        let w = right - left
+        let h = bottom - top
         guard w >= width / 6, w < width * 4 / 5, h >= width / 7, h < width,
               abs(left + right - width) < width / 40,
               top > width / 30, span(top - width / 30, background) == nil else { return nil }
