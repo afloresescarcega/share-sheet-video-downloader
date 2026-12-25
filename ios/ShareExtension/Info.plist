@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Save Video</string>
+	<string>$(APP_DISPLAY_NAME)</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -35,6 +35,8 @@
 		<dict>
 			<key>NSExtensionActivationRule</key>
 			<dict>
+				<key>NSExtensionActivationSupportsImageWithMaxCount</key>
+				<integer>1</integer>
 				<key>NSExtensionActivationSupportsText</key>
 				<true/>
 				<key>NSExtensionActivationSupportsWebURLWithMaxCount</key>
@@ -49,7 +51,7 @@
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>ShareDL talks to the download server on your Mac.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>ShareDL saves downloaded videos to your camera roll.</string>
+	<string>ShareDL saves cropped images and downloaded videos to your camera roll.</string>
 	<key>ServerHost</key>
 	<string>$(SERVER_HOST)</string>
 	<key>ServerPort</key>

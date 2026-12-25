@@ -32,7 +32,7 @@
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>ShareDL talks to the download server on your Mac.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>ShareDL saves downloaded videos to your camera roll.</string>
+	<string>ShareDL saves cropped images and downloaded videos to your camera roll.</string>
 	<key>ServerHost</key>
 	<string>$(SERVER_HOST)</string>
 	<key>ServerPort</key>

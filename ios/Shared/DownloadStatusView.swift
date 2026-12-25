@@ -22,7 +22,7 @@ struct DownloadStatusView: View {
             case let .failed(message):
                 Image(systemName: "exclamationmark.triangle.fill")
                     .font(.system(size: 40)).foregroundStyle(.orange)
-                Text("Couldn't save video").font(.headline)
+                Text("Couldn't save").font(.headline)
                 Text(message).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center).textSelection(.enabled)
             }
         }
