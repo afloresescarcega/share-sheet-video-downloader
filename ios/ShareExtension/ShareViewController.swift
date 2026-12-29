@@ -37,7 +37,7 @@ final class ShareModel: ObservableObject {
             if providers.count == 1, let provider = providers.first,
                provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
                 isImage = true
-                phase = .working("Finding sticker…", 0.25)
+                phase = .working("Finding crop…", 0.25)
                 task = Task { await cropImage(from: provider) }
                 return
             }
@@ -63,8 +63,8 @@ final class ShareModel: ObservableObject {
             }
             try Task.checkCancellation()
             let crop = try StickerCrop(data: data)
-            if let sticker = crop.automatic() {
-                await save(sticker)
+            if let result = XPostCrop.automatic(crop.image) ?? crop.automatic() {
+                await save(result)
             } else {
                 manualImage = crop.image
             }
@@ -120,7 +120,7 @@ struct ShareView: View {
             Color.black.opacity(0.25).ignoresSafeArea()
             VStack(spacing: 18) {
                 HStack {
-                    Label(model.isImage ? "Crop Sticker" : "Save Video", systemImage: model.isImage ? "crop" : "arrow.down.circle.fill")
+                    Label(model.isImage ? "Crop Screenshot" : "Save Video", systemImage: model.isImage ? "crop" : "arrow.down.circle.fill")
                         .font(.headline).foregroundStyle(.pink)
                     Spacer()
                     Button(isFinished ? "Done" : "Cancel") { model.cancel() }

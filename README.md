@@ -28,6 +28,12 @@ yt-dlp runs on the Mac rather than on the phone for three reasons:
 - A home IP is far less likely to hit YouTube's bot checks than a cloud server.
 - iOS share extensions are too constrained to run ffmpeg reliably.
 
+## Save an X (Twitter) post
+
+Open the post in X so the author, **X.com** label and engagement icons are all visible. Take a screenshot and share it directly to **ShareDL**. It saves the post through the engagement row to Photos, removing the upper-right X.com label and leaving out navigation and replies. Processing stays on the phone. If the layout isn't recognized, the share sheet opens the manual crop editor.
+
+On iOS 18 or later, create a shortcut with **Take Screenshot** followed by **Crop and Save X Post**. Use the screenshot as the action's input and assign the shortcut under **Settings → Accessibility → Touch → Back Tap**. The action saves directly to Photos and reports an error if it can't identify the post.
+
 ## Save TikTok comment stickers
 
 Tap a comment image to open the panel with **Share** and **Save**. Take a screenshot and share it to **ShareDL**. It finds the centered image above the pink Save button and saves the crop to Photos on your phone. If detection fails, drag the two corners and tap **Save Crop to Photos**. The screenshot editor controls what happens to the original. ShareDL leaves the clipboard alone.
