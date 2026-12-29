@@ -44,6 +44,14 @@ struct ContentView: View {
                     if phase != .idle { DownloadStatusView(phase: phase).padding(.vertical, 8) }
                 }
 
+                Section("X (Twitter) posts") {
+                    Text("Open a post with X.com and the engagement counts visible. Share the full screenshot to ShareDL to save just the post without the X.com label.")
+                    if #available(iOS 18.0, *) {
+                        Text("For Back Tap, create a shortcut with Take Screenshot followed by Crop and Save X Post.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+
                 Section("TikTok comment stickers") {
                     Text("Open the sticker, take a screenshot and share it to ShareDL to save the crop to Photos.")
                     if #available(iOS 18.0, *) {
